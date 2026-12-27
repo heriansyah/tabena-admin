@@ -446,7 +446,7 @@ async function handleLogin(ev) {
     errBox.hidden = false;
   } finally {
     btn.disabled = false;
-    btn.textContent = "Masuk sebagai admin";
+    btn.textContent = "Masuk";
   }
 }
 async function handleSocialLogin(providerName) {
@@ -457,7 +457,7 @@ async function handleSocialLogin(providerName) {
     errBox.hidden = false;
     return;
   }
-  var btns = [$("googleLoginBtn"), $("facebookLoginBtn")];
+  var btns = [$("googleLoginBtn")];
   btns.forEach(function (b) { b.disabled = true; });
   try {
     var fb = await initFirebase();
@@ -1077,13 +1077,11 @@ function init() {
     $("loginPassword").disabled = true;
     $("loginSubmit").disabled = true;
     $("googleLoginBtn").disabled = true;
-    $("facebookLoginBtn").disabled = true;
     $("loginNote").textContent = "Login admin (email/kata sandi, Google, Facebook) aktif setelah config.js diisi dengan konfigurasi Firebase Anda.";
   }
   $("loginForm").addEventListener("submit", handleLogin);
   $("googleLoginBtn").addEventListener("click", function () { handleSocialLogin("google"); });
-  $("facebookLoginBtn").addEventListener("click", function () { handleSocialLogin("facebook"); });
-  $("demoLoginBtn").addEventListener("click", enterDemo);
+  var demoBtn = $("demoLoginBtn"); if (demoBtn) demoBtn.addEventListener("click", enterDemo);
   $("logoutBtn").addEventListener("click", function () { guard(handleLogout()); });
   $("resetDemoBtn").addEventListener("click", async function () {
     var ok = await askConfirm("Reset data demo?",
