@@ -69,7 +69,8 @@ body.dark .login-wrap{background:radial-gradient(900px 500px at 15% -10%,#26265A
 }
 .login-brand{text-align:center;margin-bottom:1.4rem}
 .brand-pin{display:flex;justify-content:center;margin-bottom:.7rem}
-.login-brand h1{font-size:2.1rem;letter-spacing:.14em;color:var(--primary)}
+.login-brand h1{font-size:2.1rem;color:var(--primary)}
+.wordmark{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.03em;font-weight:700}
 .login-sub{margin:.15rem 0 0;font-weight:700;color:var(--amber);letter-spacing:.02em}
 .login-desc{margin:.5rem 0 0;color:var(--muted);font-size:.95rem}
 #loginForm label{display:block;font-weight:600;font-size:.9rem;margin:.9rem 0 .3rem}
@@ -94,7 +95,7 @@ body.dark .login-wrap{background:radial-gradient(900px 500px at 15% -10%,#26265A
   position:sticky;top:0;height:100vh;z-index:40;
 }
 .sidebar-brand{display:flex;align-items:center;gap:.75rem;padding:0 .4rem}
-.sidebar-title{font-weight:800;letter-spacing:.12em;font-size:1.2rem;color:var(--primary)}
+.sidebar-title{font-weight:700;letter-spacing:-.03em;font-size:1.2rem;color:var(--primary)}
 .sidebar-sub{color:var(--muted);font-size:.82rem;margin-top:-2px}
 .nav{display:flex;flex-direction:column;gap:.35rem;flex:1}
 .nav-item{
