@@ -18,10 +18,10 @@
  * apa pun di berkas ini.
  */
 window.TABENA_CONFIG = {
-  apiKey: "",
-  authDomain: "",        // contoh: "tabena-xxxxx.firebaseapp.com"
-  projectId: "",         // contoh: "tabena-xxxxx"
-  storageBucket: "",     // contoh: "tabena-xxxxx.firebasestorage.app"
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyDpLD8MC5J8ruD8oZqvzE9j2oUa1pLMVvU",
+  authDomain: "tabena-bencana.firebaseapp.com",        // contoh: "tabena-xxxxx.firebaseapp.com"
+  projectId: "tabena-bencana",         // contoh: "tabena-xxxxx"
+  storageBucket: "tabena-bencana.firebasestorage.app",     // contoh: "tabena-xxxxx.firebasestorage.app"
+  messagingSenderId: "155607470660",
+  appId: "1:155607470660:web:be28705122af81920c2211"
 };
