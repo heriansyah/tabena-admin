@@ -1,16 +1,17 @@
-/* TABENA Panel Admin — nuansa TeraSubnet: indigo #4F46E5, amber #F59E0B */
+/* TABENA Panel Admin — nuansa TeraSubnet: indigo #B5563A, amber #D9A441 */
+/* TABENA Panel Admin — earth tone terracotta + krem, mengikuti logo final (2026-12-27) */
 :root{
-  --primary:#4F46E5; --primary-dark:#3730A3; --primary-container:#E0E7FF; --on-primary-container:#1E1B4B;
-  --amber:#F59E0B; --bg:#F5F5FA; --surface:#FFFFFF; --surface-variant:#E8EAF6;
-  --text:#1A1A2E; --muted:#5B5B7A; --outline:#C9CCE8; --error:#B3261E;
-  --green:#2E7D32; --red:#C62828; --teal:#00838F;
-  --shadow:0 2px 10px rgba(30,27,75,.07),0 10px 30px rgba(30,27,75,.05);
+  --primary:#B5563A; --primary-dark:#8F3F27; --primary-container:#F6DFD3; --on-primary-container:#4A2415;
+  --amber:#D9A441; --bg:#FAF6F0; --surface:#FFFDF8; --surface-variant:#EFE6DA;
+  --text:#2B211B; --muted:#6E5D52; --outline:#D8C6B4; --error:#B3261E;
+  --green:#558B2F; --red:#C62828; --teal:#2E7D74;
+  --shadow:0 2px 10px rgba(74,36,21,.07),0 10px 30px rgba(74,36,21,.05);
   --radius:20px;
 }
 body.dark{
-  --primary:#818CF8; --primary-dark:#A5B4FC; --primary-container:#3730A3; --on-primary-container:#E0E7FF;
-  --amber:#FBBF24; --bg:#101018; --surface:#1B1B28; --surface-variant:#262640;
-  --text:#F1F1FA; --muted:#A7A7C4; --outline:#3A3A5C;
+  --primary:#E08A63; --primary-dark:#F0A882; --primary-container:#6E3520; --on-primary-container:#F6DFD3;
+  --amber:#E4B95C; --bg:#171210; --surface:#201916; --surface-variant:#2E241E;
+  --text:#F0E6DC; --muted:#C4B2A2; --outline:#4A3A30;
   --shadow:0 2px 10px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.3);
 }
 *{box-sizing:border-box}

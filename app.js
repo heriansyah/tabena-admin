@@ -27,8 +27,8 @@ var TYPES = [
 ];
 var STATUSES = ["Menunggu", "Terverifikasi", "Ditangani", "Selesai"];
 var SEVERITIES = ["Ringan", "Sedang", "Berat"];
-var SEVERITY_COLORS = { "Ringan": "#2E7D32", "Sedang": "#F59E0B", "Berat": "#C62828" };
-var TYPE_COLORS = ["#4F46E5", "#F59E0B", "#00838F", "#C62828", "#2E7D32", "#6A1B9A",
+var SEVERITY_COLORS = { "Ringan": "#2E7D32", "Sedang": "#D9A441", "Berat": "#C62828" };
+var TYPE_COLORS = ["#B5563A", "#D9A441", "#2E7D74", "#C62828", "#558B2F", "#7B4B94",
                    "#AD1457", "#1565C0", "#EF6C00", "#00695C", "#795548", "#5B5B7A"];
 var DEMO_KEY = "tabena-demo-v1";
 var FIREBASE_SDK = "https://www.gstatic.com/firebasejs/10.12.5/";
@@ -630,7 +630,7 @@ function renderTimeChart() {
     var isToday = i === buckets.length - 1;
     svg += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) +
       '" height="' + Math.max(h, b.n ? 3 : 0).toFixed(1) + '" rx="4" fill="' +
-      (isToday ? "#F59E0B" : "#4F46E5") + '"><title>' +
+      (isToday ? "#D9A441" : "#B5563A") + '"><title>' +
       esc(b.date.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" })) +
       ": " + b.n + " laporan</title></rect>";
     if (days <= 7 || b.n > 0) {
@@ -721,7 +721,7 @@ function renderMap() {
       '" title="' + esc(typeLabel(r) + " — " + (r.region || "")) +
       '" aria-label="Detail laporan ' + esc(typeLabel(r)) + " di " + esc(r.region || "") +
       '" style="left:' + Math.round(px) + "px;top:" + Math.round(py) + 'px">' +
-      pinSvg(SEVERITY_COLORS[r.severity] || "#F59E0B") + "</button>";
+      pinSvg(SEVERITY_COLORS[r.severity] || "#D9A441") + "</button>";
   });
   $("mapPins").innerHTML = pins;
   document.querySelectorAll("[data-pin-id]").forEach(function (btn) {
