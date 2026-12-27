@@ -1,6 +1,6 @@
 /* TABENA Panel Admin — abu hangat + aksen terracotta (2026-12-27); logo tetap terracotta */
 :root{
-  --primary:#44403C; --primary-dark:#292524; --primary-container:#E7E5E4; --on-primary-container:#1C1917;
+  --primary:#B5563A; --primary-dark:#8F3F27; --primary-container:#F6DFD3; --on-primary-container:#4A2415;
   --amber:#D9A441; --bg:#FAF9F7; --surface:#FFFFFF; --surface-variant:#F5F5F4;
   --text:#1C1917; --muted:#78716C; --outline:#D6D3D1; --error:#B3261E;
   --green:#558B2F; --red:#C62828; --teal:#2E7D74;
@@ -8,7 +8,7 @@
   --radius:20px;
 }
 body.dark{
-  --primary:#D6D3D1; --primary-dark:#E7E5E4; --primary-container:#44403C; --on-primary-container:#E7E5E4;
+  --primary:#E08A63; --primary-dark:#F0A882; --primary-container:#6E3520; --on-primary-container:#F6DFD3;
   --amber:#E4B95C; --bg:#121110; --surface:#1C1A19; --surface-variant:#292524;
   --text:#F5F5F4; --muted:#A8A29E; --outline:#44403C;
   --shadow:0 2px 10px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.3);
