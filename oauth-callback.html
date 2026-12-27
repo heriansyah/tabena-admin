@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TABENA — Kembali ke aplikasi</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #EEF2FF;
+         color: #1E1B4B; display: flex; min-height: 100vh; margin: 0;
+         align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; }
+  .card { background: #fff; border-radius: 16px; padding: 28px 24px; max-width: 380px;
+          width: 100%; text-align: center; box-shadow: 0 8px 30px rgba(79,70,229,.15); }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  p { margin: 0 0 20px; color: #475569; line-height: 1.5; }
+  a.btn { display: inline-block; background: #4F46E5; color: #fff; text-decoration: none;
+          font-weight: 600; padding: 12px 22px; border-radius: 10px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Masuk TABENA</h1>
+  <p id="msg">Mengembalikan Anda ke aplikasi TABENA…</p>
+  <a class="btn" id="backBtn" href="tabena://oauth">Kembali ke aplikasi</a>
+</div>
+<script>
+(function () {
+  "use strict";
+  // Halaman perantara OAuth: Google (client Web) dan Meta menolak redirect
+  // skema kustom, jadi keduanya diarahkan ke halaman HTTPS ini, lalu hasil
+  // login diteruskan ke aplikasi lewat tabena://oauth.
+  // Hanya parameter hasil OAuth yang dikenal yang diteruskan; tujuan selalu
+  // tetap (tabena://oauth), bukan dari parameter, agar tidak bisa dipakai
+  // sebagai open-redirect.
+  var ALLOWED = ["id_token", "access_token", "code", "state", "token_type",
+                 "expires_in", "scope", "authuser", "prompt",
+                 "error", "error_description", "error_reason", "error_code"];
+  var params = new URLSearchParams();
+  [window.location.search, window.location.hash].forEach(function (part) {
+    if (!part) return;
+    new URLSearchParams(part.replace(/^[?#]/, "")).forEach(function (value, key) {
+      if (ALLOWED.indexOf(key) !== -1) params.set(key, value);
+    });
+  });
+  var target = "tabena://oauth" + (params.toString() ? "#" + params.toString() : "");
+  document.getElementById("backBtn").setAttribute("href", target);
+  if (params.has("error")) {
+    document.getElementById("msg").textContent =
+      "Login dibatalkan atau gagal. Ketuk tombol di bawah untuk kembali ke aplikasi dan coba lagi.";
+    return;
+  }
+  window.location.replace(target);
+})();
+</script>
+</body>
+</html>

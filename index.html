@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TABENA — Panel Admin</title>
+<meta name="description" content="Panel admin TABENA (Tanggap Bencana Nasional): verifikasi laporan bencana, statistik, dan kelola kontributor.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234F46E5'/%3E%3Cpath d='M50 82C50 82 24 58 24 38a26 26 0 1 1 52 0c0 20-26 44-26 44z' fill='%23F59E0B'/%3E%3Ccircle cx='50' cy='38' r='11' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ TAMPILAN LOGIN ============ -->
+<section id="loginView" class="login-wrap">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="brand-pin" aria-hidden="true">
+        <svg viewBox="0 0 100 100" width="54" height="54"><rect width="100" height="100" rx="22" fill="#4F46E5"/><path d="M50 82C50 82 24 58 24 38a26 26 0 1 1 52 0c0 20-26 44-26 44z" fill="#F59E0B"/><circle cx="50" cy="38" r="11" fill="#fff"/></svg>
+      </div>
+      <h1>TABENA</h1>
+      <p class="login-sub">Tanggap Bencana Nasional</p>
+      <p class="login-desc">Panel admin &amp; verifikator laporan bencana se-Indonesia.</p>
+    </div>
+
+    <div id="demoBanner" class="banner banner-amber" hidden>
+      <strong>Mode demo</strong> — isi <code>config.js</code> untuk menghubungkan Firebase.
+      Data contoh tersimpan hanya di peramban ini.
+    </div>
+    <div id="loginError" class="banner banner-red" hidden></div>
+
+    <form id="loginForm" autocomplete="on">
+      <label for="loginEmail">Email admin</label>
+      <input id="loginEmail" type="email" autocomplete="username" placeholder="admin@contoh.id">
+      <label for="loginPassword">Kata sandi</label>
+      <input id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••••">
+      <button id="loginSubmit" type="submit" class="btn btn-primary btn-block">Masuk sebagai admin</button>
+    </form>
+    <div class="login-divider"><span>atau</span></div>
+    <button id="googleLoginBtn" type="button" class="btn btn-outline btn-block btn-social">Masuk dengan Google (Gmail)</button>
+    <button id="facebookLoginBtn" type="button" class="btn btn-facebook btn-block btn-social">Masuk dengan Facebook</button>
+    <p class="login-note">Hanya akun yang emailnya terdaftar sebagai admin di Security Rules yang bisa masuk panel. Login Instagram tidak didukung.</p>
+    <div class="login-divider"><span>untuk mencoba</span></div>
+    <button id="demoLoginBtn" type="button" class="btn btn-amber btn-block">Masuk mode demo</button>
+    <p class="login-note" id="loginNote"></p>
+  </div>
+</section>
+
+<!-- ============ APLIKASI ADMIN ============ -->
+<div id="appView" class="app" hidden>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <svg viewBox="0 0 100 100" width="40" height="40" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#4F46E5"/><path d="M50 82C50 82 24 58 24 38a26 26 0 1 1 52 0c0 20-26 44-26 44z" fill="#F59E0B"/><circle cx="50" cy="38" r="11" fill="#fff"/></svg>
+      <div>
+        <div class="sidebar-title">TABENA</div>
+        <div class="sidebar-sub">Panel Admin</div>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Navigasi utama">
+      <button type="button" class="nav-item is-active" data-page="dashboard">
+        <span class="nav-ico" aria-hidden="true">▦</span> Dashboard
+      </button>
+      <button type="button" class="nav-item" data-page="antrean">
+        <span class="nav-ico" aria-hidden="true">✓</span> Antrean Verifikasi
+        <span class="nav-badge" id="queueBadge" hidden>0</span>
+      </button>
+      <button type="button" class="nav-item" data-page="laporan">
+        <span class="nav-ico" aria-hidden="true">☰</span> Kelola Laporan
+      </button>
+      <button type="button" class="nav-item" data-page="kontributor">
+        <span class="nav-ico" aria-hidden="true">👥</span> Kontributor
+      </button>
+    </nav>
+    <div class="sidebar-foot">
+      <label class="switch-row" for="darkToggle">
+        <span>Mode gelap</span>
+        <span class="switch"><input type="checkbox" id="darkToggle"><span class="slider"></span></span>
+      </label>
+      <button type="button" id="resetDemoBtn" class="btn btn-ghost btn-block" hidden>Reset data demo</button>
+      <div class="admin-chip">
+        <div class="admin-avatar" id="adminAvatar">A</div>
+        <div class="admin-meta">
+          <div id="adminName">Admin</div>
+          <div id="adminMode" class="muted small">Mode demo</div>
+        </div>
+      </div>
+      <button type="button" id="logoutBtn" class="btn btn-outline btn-block">Keluar</button>
+    </div>
+  </aside>
+  <div class="sidebar-scrim" id="sidebarScrim" hidden></div>
+
+  <main class="main">
+    <header class="topbar">
+      <button type="button" id="menuBtn" class="icon-btn menu-btn" aria-label="Buka menu">☰</button>
+      <div class="topbar-titles">
+        <h2 id="pageTitle">Dashboard</h2>
+        <p id="pageSubtitle" class="muted small">Ringkasan laporan bencana se-Indonesia</p>
+      </div>
+      <button type="button" id="exportCsvBtn" class="btn btn-primary">⬇ Ekspor CSV</button>
+    </header>
+
+    <div id="appBanner" class="banner banner-amber" hidden></div>
+    <div id="loadingBar" class="banner banner-indigo" hidden>Memuat data dari Firebase…</div>
+
+    <!-- ===== DASHBOARD ===== -->
+    <section id="page-dashboard" class="page">
+      <div class="stat-grid" id="statGrid"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Peta Laporan</h3>
+          <div class="map-legend">
+            <span><i class="dot dot-ringan"></i>Ringan</span>
+            <span><i class="dot dot-sedang"></i>Sedang</span>
+            <span><i class="dot dot-berat"></i>Berat</span>
+          </div>
+        </div>
+        <div class="map-wrap" id="mapWrap">
+          <div class="map-tiles" id="mapTiles"></div>
+          <div class="map-pins" id="mapPins"></div>
+          <div class="map-controls">
+            <button type="button" id="zoomInBtn" class="map-btn" aria-label="Perbesar peta">+</button>
+            <button type="button" id="zoomOutBtn" class="map-btn" aria-label="Perkecil peta">−</button>
+            <button type="button" id="mapResetBtn" class="map-btn map-btn-wide">Indonesia</button>
+          </div>
+          <div class="map-attrib">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</div>
+        </div>
+        <p class="muted small map-hint">Geser peta untuk menggeser tampilan (pan), gunakan tombol +/− untuk zoom, klik pin untuk melihat detail laporan. Pin menunjukkan posisi objek bencana (estimasi).</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><h3>Laporan per Jenis Bencana</h3></div>
+          <div id="typeChart" class="bar-chart"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h3>Laporan per Waktu</h3>
+            <div class="segmented" role="group" aria-label="Rentang waktu">
+              <button type="button" class="seg-btn is-active" data-days="7">7 hari</button>
+              <button type="button" class="seg-btn" data-days="30">30 hari</button>
+            </div>
+          </div>
+          <div id="timeChart"></div>
+          <p class="muted small" id="timeChartNote"></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Laporan per Wilayah / Provinsi</h3></div>
+        <div class="table-wrap">
+          <table class="table" id="regionTable">
+            <thead><tr><th>Wilayah</th><th class="num">Total</th><th class="num">Menunggu</th><th class="num">Berat</th><th class="num">Porsi</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ANTREAN VERIFIKASI ===== -->
+    <section id="page-antrean" class="page" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h3>Menunggu Verifikasi</h3>
+          <span class="muted small" id="queueCount"></span>
+        </div>
+        <p class="muted small">Periksa foto, keterangan, dan posisi laporan. <strong>Verifikasi</strong> mengubah status menjadi Terverifikasi. Laporan yang tidak valid dapat ditolak dan dihapus. Posisi persis pelapor hanya terlihat oleh admin di panel ini.</p>
+        <div id="queueList" class="queue-list"></div>
+      </div>
+    </section>
+
+    <!-- ===== KELOLA LAPORAN ===== -->
+    <section id="page-laporan" class="page" hidden>
+      <div class="card">
+        <div class="filters">
+          <div class="filter-field grow">
+            <label for="filterSearch">Cari</label>
+            <input id="filterSearch" type="search" placeholder="Keterangan, pelapor, wilayah…">
+          </div>
+          <div class="filter-field">
+            <label for="filterType">Jenis</label>
+            <select id="filterType"><option value="">Semua jenis</option></select>
+          </div>
+          <div class="filter-field">
+            <label for="filterStatus">Status</label>
+            <select id="filterStatus"><option value="">Semua status</option></select>
+          </div>
+          <div class="filter-field">
+            <label for="filterRegion">Wilayah</label>
+            <select id="filterRegion"><option value="">Semua wilayah</option></select>
+          </div>
+          <button type="button" id="filterResetBtn" class="btn btn-outline">Reset filter</button>
+        </div>
+        <p class="muted small" id="reportCount"></p>
+        <div class="table-wrap">
+          <table class="table" id="reportTable">
+            <thead>
+              <tr>
+                <th>Laporan</th><th>Jenis</th><th>Keparahan</th><th>Wilayah</th>
+                <th>Pelapor</th><th>Waktu</th><th>Status</th><th class="num">Aksi</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="reportEmpty" class="empty" hidden>Tidak ada laporan yang cocok dengan filter.</div>
+      </div>
+    </section>
+
+    <!-- ===== KONTRIBUTOR ===== -->
+    <section id="page-kontributor" class="page" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h3>Kontributor</h3>
+          <span class="muted small" id="contributorCount"></span>
+        </div>
+        <p class="muted small">Level dihitung dari laporan yang lolos verifikasi (status Terverifikasi / Ditangani / Selesai): <strong>Pemula</strong> &lt;3 · <strong>Sigap</strong> ≥3 · <strong>Tanggap</strong> ≥10 · <strong>Penjaga Nusantara</strong> ≥25. Kontributor yang dinonaktifkan ditandai <code>disabled</code> pada datanya.</p>
+        <div class="table-wrap">
+          <table class="table" id="contributorTable">
+            <thead>
+              <tr><th>Kontributor</th><th>Provider</th><th class="num">Total laporan</th><th class="num">Lolos verifikasi</th><th>Level</th><th>Status akun</th><th class="num">Aksi</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="contributorEmpty" class="empty" hidden>Belum ada data kontributor.</div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ============ MODAL DETAIL ============ -->
+<div id="detailModal" class="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-head">
+      <h3 id="detailTitle">Detail Laporan</h3>
+      <button type="button" class="icon-btn" id="detailCloseBtn" aria-label="Tutup detail">✕</button>
+    </div>
+    <div class="modal-body" id="detailBody"></div>
+    <div class="modal-foot" id="detailFoot"></div>
+  </div>
+</div>
+
+<!-- ============ MODAL KONFIRMASI ============ -->
+<div id="confirmModal" class="modal-backdrop" hidden>
+  <div class="modal modal-small" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-head"><h3 id="confirmTitle">Konfirmasi</h3></div>
+    <div class="modal-body"><p id="confirmText"></p></div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-outline" id="confirmCancelBtn">Batal</button>
+      <button type="button" class="btn btn-danger" id="confirmOkBtn">Ya, lanjutkan</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
