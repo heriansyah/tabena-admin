@@ -68,10 +68,10 @@ body.dark .login-wrap{background:radial-gradient(900px 500px at 15% -10%,#26265A
   width:100%;max-width:430px;padding:2.2rem 2rem;
 }
 .login-brand{text-align:center;margin-bottom:1.4rem}
-.brand-pin{display:flex;justify-content:center;margin-bottom:.7rem}
-.login-brand h1{font-size:2.1rem;color:var(--primary)}
-.wordmark{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.03em;font-weight:700}
-.login-sub{margin:.15rem 0 0;font-weight:700;color:var(--amber);letter-spacing:.02em}
+.brand-pin{display:flex;justify-content:center;margin-bottom:.1rem}
+.login-brand h1{font-size:1.9rem;line-height:1.05;color:var(--primary);margin:0}
+.wordmark{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.055em;font-weight:700}
+.login-sub{margin:.2rem 0 0;font-size:.95rem;font-weight:700;color:var(--amber);letter-spacing:.01em}
 .login-desc{margin:.5rem 0 0;color:var(--muted);font-size:.95rem}
 #loginForm label{display:block;font-weight:600;font-size:.9rem;margin:.9rem 0 .3rem}
 #loginForm input{
