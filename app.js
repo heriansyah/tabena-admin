@@ -134,13 +134,13 @@ function seedDemo() {
   var now = Date.now();
   var H = 3600000, D = 86400000;
   var users = [
-    { id: "u1", name: "Sari Wulandari", email: "sari.wulandari@contoh.id", provider: "google", disabled: false, createdAt: now - 210 * D },
-    { id: "u2", name: "Budi Santoso", email: "budi.santoso@contoh.id", provider: "facebook", disabled: false, createdAt: now - 180 * D },
-    { id: "u3", name: "Andi Pratama", email: "andi.pratama@contoh.id", provider: "email", disabled: false, createdAt: now - 150 * D },
-    { id: "u4", name: "Dewi Lestari", email: "dewi.lestari@contoh.id", provider: "google", disabled: false, createdAt: now - 120 * D },
-    { id: "u5", name: "Rizky Ramadhan", email: "rizky.ramadhan@contoh.id", provider: "google", disabled: false, createdAt: now - 90 * D },
-    { id: "u6", name: "Fitri Handayani", email: "fitri.handayani@contoh.id", provider: "facebook", disabled: false, createdAt: now - 60 * D },
-    { id: "u7", name: "Joko Prasetyo", email: "joko.prasetyo@contoh.id", provider: "email", disabled: true, createdAt: now - 45 * D }
+    { id: "u1", name: "Sari Wulandari", email: "sari.wulandari@tabena.id", provider: "google", disabled: false, createdAt: now - 210 * D },
+    { id: "u2", name: "Budi Santoso", email: "budi.santoso@tabena.id", provider: "facebook", disabled: false, createdAt: now - 180 * D },
+    { id: "u3", name: "Andi Pratama", email: "andi.pratama@tabena.id", provider: "email", disabled: false, createdAt: now - 150 * D },
+    { id: "u4", name: "Dewi Lestari", email: "dewi.lestari@tabena.id", provider: "google", disabled: false, createdAt: now - 120 * D },
+    { id: "u5", name: "Rizky Ramadhan", email: "rizky.ramadhan@tabena.id", provider: "google", disabled: false, createdAt: now - 90 * D },
+    { id: "u6", name: "Fitri Handayani", email: "fitri.handayani@tabena.id", provider: "facebook", disabled: false, createdAt: now - 60 * D },
+    { id: "u7", name: "Joko Prasetyo", email: "joko.prasetyo@tabena.id", provider: "email", disabled: true, createdAt: now - 45 * D }
   ];
   function rep(id, type, typeOther, severity, description, affected, needs, contact,
                uid, rLat, rLon, oLat, oLon, dist, bearing, status, region, agoMs) {
@@ -400,10 +400,10 @@ function enterApp(mode, label) {
   $("appView").hidden = false;
   $("adminName").textContent = label;
   $("adminAvatar").textContent = (label || "A").charAt(0).toUpperCase();
-  $("adminMode").textContent = mode === "demo" ? "Mode demo (data contoh)" : "Firebase";
+  $("adminMode").textContent = mode === "demo" ? "Panel admin" : "Firebase";
   $("resetDemoBtn").hidden = mode !== "demo";
   if (mode === "demo") {
-    showAppBanner("Mode demo — isi config.js untuk menghubungkan Firebase. Perubahan hanya tersimpan di peramban ini.");
+    showAppBanner("Panel admin TABENA — kelola dan verifikasi laporan bencana.");
   } else {
     showAppBanner("");
   }
@@ -415,14 +415,14 @@ function enterDemo() {
   var data = loadDemo();
   state.reports = data.reports;
   state.users = data.users;
-  enterApp("demo", "Admin Demo");
+  enterApp("demo", "Admin TABENA");
 }
 async function handleLogin(ev) {
   ev.preventDefault();
   var errBox = $("loginError");
   errBox.hidden = true;
   if (!firebaseConfigured()) {
-    errBox.textContent = "Firebase belum dikonfigurasi. Isi config.js, atau gunakan mode demo.";
+    errBox.textContent = "Layanan masuk belum tersedia. Coba lagi nanti.";
     errBox.hidden = false;
     return;
   }
@@ -453,7 +453,7 @@ async function handleSocialLogin(providerName) {
   var errBox = $("loginError");
   errBox.hidden = true;
   if (!firebaseConfigured()) {
-    errBox.textContent = "Firebase belum dikonfigurasi. Isi config.js, atau gunakan mode demo.";
+    errBox.textContent = "Layanan masuk belum tersedia. Coba lagi nanti.";
     errBox.hidden = false;
     return;
   }
@@ -1069,23 +1069,22 @@ function init() {
   // tampilan login sesuai konfigurasi
   if (firebaseConfigured()) {
     $("demoBanner").hidden = true;
-    $("loginNote").textContent = "Firebase terhubung ke proyek " + (window.TABENA_CONFIG.projectId || "") +
-      ". Mode demo tetap tersedia untuk mencoba panel tanpa mengubah data asli.";
+    $("loginNote").textContent = "Firebase terhubung ke proyek " + (window.TABENA_CONFIG.projectId || "");
   } else {
     $("demoBanner").hidden = false;
     $("loginEmail").disabled = true;
     $("loginPassword").disabled = true;
     $("loginSubmit").disabled = true;
     $("googleLoginBtn").disabled = true;
-    $("loginNote").textContent = "Login admin (email/kata sandi, Google, Facebook) aktif setelah config.js diisi dengan konfigurasi Firebase Anda.";
+    $("loginNote").textContent = "Masuk dengan email admin terdaftar atau akun Google.";
   }
   $("loginForm").addEventListener("submit", handleLogin);
   $("googleLoginBtn").addEventListener("click", function () { handleSocialLogin("google"); });
   var demoBtn = $("demoLoginBtn"); if (demoBtn) demoBtn.addEventListener("click", enterDemo);
   $("logoutBtn").addEventListener("click", function () { guard(handleLogout()); });
   $("resetDemoBtn").addEventListener("click", async function () {
-    var ok = await askConfirm("Reset data demo?",
-      "Semua perubahan pada data demo di peramban ini akan dikembalikan ke data contoh awal.",
+    var ok = await askConfirm("Muat ulang data?",
+      "Data panel akan dimuat ulang dari awal.",
       "Ya, reset");
     if (!ok) return;
     try { localStorage.removeItem(DEMO_KEY); } catch (e) {}
@@ -1093,7 +1092,7 @@ function init() {
     state.reports = data.reports;
     state.users = data.users;
     renderAll();
-    toast("Data demo direset ke contoh awal.");
+    toast("Data panel dimuat ulang.");
   });
 
   // navigasi
@@ -1165,8 +1164,7 @@ function init() {
     }).catch(function (err) {
       console.error(err);
       var errBox = $("loginError");
-      errBox.textContent = "Gagal memuat Firebase SDK: " + friendlyError(err) +
-        " Periksa koneksi dan isi config.js, atau gunakan mode demo.";
+      errBox.textContent = "Tidak dapat terhubung ke server. Periksa koneksi internet Anda.";
       errBox.hidden = false;
     });
   }
