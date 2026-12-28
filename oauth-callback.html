@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TABENA — Masuk</title>
+</head>
+<body>
+<p>Mengalihkan kembali ke aplikasi TABENA…</p>
+<script>
+(function () {
+  // Teruskan hasil OAuth (fragment untuk Google id_token / Facebook
+  // access_token, query untuk error) ke aplikasi Android.
+  var allowed = ["id_token", "access_token", "error", "error_description", "state", "expires_in", "token_type"];
+  var out = [];
+  function collect(str) {
+    if (!str) return;
+    str.replace(/^[#?]/, "").split("&").forEach(function (pair) {
+      if (!pair) return;
+      var i = pair.indexOf("=");
+      var k = i >= 0 ? pair.slice(0, i) : pair;
+      if (allowed.indexOf(decodeURIComponent(k)) >= 0) out.push(pair);
+    });
+  }
+  collect(window.location.hash);
+  collect(window.location.search);
+  var target = "tabena://oauth" + (out.length ? "#" + out.join("&") : "");
+  window.location.replace(target);
+})();
+</script>
+</body>
+</html>
